@@ -41,7 +41,7 @@ Actor `collectivewin/roblox-experiences-scraper` ([aar#56](https://github.com/co
 
 ## 2026-12-14 — Sim-thesis brief: playtime, other stores, and the build call
 
-Same locked brief, updated in place: https://sable-ravine-hc34.here.now/ (slug `sable-ravine-hc34`). No new paid store scrape. The write-up is [`market-gaps/steam-sim-claim-2026-11-27/README.md`](market-gaps/steam-sim-claim-2026-11-27/README.md). The open product step is [`TODO.md`](market-gaps/steam-sim-claim-2026-11-27/TODO.md). Committed `index.html` is the live page (101,378 bytes). The 27 Nov brief is `november-2026.html` in that folder and at https://sable-ravine-hc34.here.now/november-2026.html. Do not run `build_brief.py` over `index.html`; it rebuilds the November page.
+Same locked brief, updated in place: https://sable-ravine-hc34.here.now/ (slug `sable-ravine-hc34`). No new paid store scrape. The write-up is [`market-gaps/steam-sim-claim-2026-11-27/README.md`](market-gaps/steam-sim-claim-2026-11-27/README.md). The open product step is [`TODO.md`](market-gaps/steam-sim-claim-2026-11-27/TODO.md). Committed `index.html` is the live page (101,378 bytes). The 27 Nov brief is `november-2026.html` in that folder and at https://sable-ravine-hc34.here.now/november-2026.html. `build_brief.py` writes `generated.html` elsewhere and will not replace those two files.
 
 ### Images (13 Dec 2026)
 
@@ -72,6 +72,7 @@ Same locked brief, updated in place: https://sable-ravine-hc34.here.now/ (slug `
 
 - Ship a colony, city, or factory game on Steam. Prototype one screen and measure how long people stay before spending on art or the $100 Steam fee. Judge the capsule and the first two hours. Leave idle and clicker off the Steam plan. Keep the paid game on PC. Treat Roblox as a separate free product and read concurrent players separately from lifetime visits. Filed as open checkboxes in `market-gaps/steam-sim-claim-2026-11-27/TODO.md`.
 - Saved the live page into `index.html` (101,378 bytes) so a later edit cannot drop it. The 27 Nov brief stays available on the same site at https://sable-ravine-hc34.here.now/november-2026.html and in `november-2026.html`. The current page links to that archive. Password mode was unchanged. Store art is still not in git.
+- `build_brief.py` no longer writes `index.html`. It writes `OUTDIR/generated.html` and exits if OUTDIR is this folder or a published filename. `brief.css` uses `object-fit:contain` so a generated page does not crop store art.
 
 ## Unreleased
 

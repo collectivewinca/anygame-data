@@ -22,7 +22,7 @@ Open product step from the 14 Dec 2026 read. The evidence is the locked brief at
 
 ## Repo
 
-- [x] Committed `index.html` matches the live brief (14 Dec 2026, 101,378 bytes), including the link to the archive. The 27 Nov page is `november-2026.html` here and at https://sable-ravine-hc34.here.now/november-2026.html. Do not run `build_brief.py` over `index.html`. It rebuilds from the November verdicts and would drop the December sections.
+- [x] Committed `index.html` matches the live brief (14 Dec 2026, 101,378 bytes), including the link to the archive. The 27 Nov page is `november-2026.html` here and at https://sable-ravine-hc34.here.now/november-2026.html. `build_brief.py` writes `generated.html` in another directory and refuses to replace either published file.
 
 ## Why this is the call
 

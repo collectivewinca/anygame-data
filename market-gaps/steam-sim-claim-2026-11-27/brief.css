@@ -14,7 +14,8 @@ tr.hl td{background:#f8fafc;font-weight:600}
 .yes{background:#dcfce7;color:#14532d}.part{background:#fef9c3;color:#713f12}.no{background:#fee2e2;color:#7f1d1d}.na{background:#e5e7eb;color:#374151}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:.8em}
 a.game{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;text-decoration:none;color:inherit;font-size:.82rem}
-a.game img{width:100%;aspect-ratio:460/215;object-fit:cover;display:block;background:#eee}.gn{padding:.55em .7em .7em;line-height:1.4}
+a.game img{width:100%;aspect-ratio:460/215;object-fit:contain;object-position:center;display:block;background:#eee}.gn{padding:.55em .7em .7em;line-height:1.4}
+code{overflow-wrap:anywhere}
 .gap{display:flex;gap:.8em;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.75em 1em;margin:.6em 0;font-size:.9rem}
 .rank{font-weight:750;font-size:1.2rem;color:var(--muted);min-width:1.3em}
 footer{margin-top:3em;padding-top:1em;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}

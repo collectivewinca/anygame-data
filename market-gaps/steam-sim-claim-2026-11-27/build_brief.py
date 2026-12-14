@@ -1,10 +1,31 @@
-"""Build the locked hub brief: index.html + robots.txt + official store art in img/.
+"""Build a generated November-era brief: generated.html + robots.txt + store art in img/.
+
 Inputs (this folder): analysis.json (Steam claims), stores.json (all stores + timeline), sim-gaps.json,
 verdicts.json (hand-written plain-language text, numbers come from the JSON files).
-Usage: python build_brief.py outdir"""
-import json, sys, html, urllib.request, pathlib, hashlib
+
+Usage: python build_brief.py OUTDIR
+
+Does not write index.html or november-2026.html, and refuses to use this folder as OUTDIR.
+index.html is the published 14 Dec 2026 brief. november-2026.html is the 27 Nov archive.
+A rebuild must not replace either file.
+"""
+import json, sys, html, urllib.request, pathlib, hashlib, os
 HERE = pathlib.Path(__file__).parent
-out = pathlib.Path(sys.argv[1]); (out / "img").mkdir(parents=True, exist_ok=True)
+PUBLISHED = ("index.html", "november-2026.html")
+OUTPUT_NAME = "generated.html"
+
+def output_dir(argv):
+    if len(argv) != 2:
+        raise SystemExit("usage: python build_brief.py OUTDIR\nWrites OUTDIR/generated.html. Does not write index.html or november-2026.html.")
+    out = pathlib.Path(argv[1]).resolve()
+    source = HERE.resolve()
+    if out == source or (source in out.parents and out.name in PUBLISHED):
+        raise SystemExit("refusing to build onto the published pages. index.html is the 14 Dec 2026 brief and november-2026.html is the archive. Pass a different OUTDIR.")
+    if out.name in PUBLISHED:
+        raise SystemExit(f"refusing to use {out.name} as the output directory.")
+    return out
+
+out = output_dir(sys.argv); (out / "img").mkdir(parents=True, exist_ok=True)
 A = json.load(open(HERE / "analysis.json")); ST = json.load(open(HERE / "stores.json"))
 G = json.load(open(HERE / "sim-gaps.json")); V = json.load(open(HERE / "verdicts.json"))
 e = html.escape
@@ -17,7 +38,7 @@ def num(x): return "–" if x is None else f"{x:,.0f}"
 def pc(x): return "–" if x is None else f"{x:.0%}"
 def rng(d): return f"{money(d['low'])}–{money(d['high'])}"
 def art(url):
-    if not url: return None
+    if not url or os.environ.get("BUILD_BRIEF_SKIP_ART"): return None
     name = hashlib.sha1(url.encode()).hexdigest()[:16] + ".jpg"; p = out / "img" / name
     if not p.exists():
         try: p.write_bytes(urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30).read())
@@ -118,6 +139,9 @@ h.append(f"<p class='meta'>{V['gapNote']}</p>")
 h.append(f"<h2>What this means for AnyGame</h2>{V['soWhat']}")
 h.append(f"<h2 id='method'>Method and runs</h2>{V['method']}")
 h.append(f"<h2 id='caveats'>Caveats</h2>{V['caveats']}<h2>Sources</h2>{V['sources']}<footer>{V['footer']}</footer></div></body></html>")
-(out / "index.html").write_text("\n".join(h))
+dest = out / OUTPUT_NAME
+if dest.name in PUBLISHED or dest.resolve() in {(HERE / name).resolve() for name in PUBLISHED}:
+    raise SystemExit(f"refusing to write {dest}")
+dest.write_text("\n".join(h))
 (out / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
-print("wrote", out / "index.html")
+print("wrote", dest)
