@@ -88,7 +88,7 @@ Sim-thesis check (Nov 27, 2026) and the 13–14 Dec 2026 follow-up: [`market-gap
 
 The November scrape re-ran all 10 stores and tested the froessell / Gemini "plain sims" post. Claims: (a) median paid Steam earnings — Supported; (b) sims have the highest median revenue — Partly (colony, city, and factory are high; idle and clicker are last of 206 tags); (c) 300–2,000 reviews ≈ $150k–$800k — Partly; (d) players forgive plain art if median playtime is 10 hours and reviews are 85%+ — Not supported as of 14 Dec 2026. Art was never scored. Among Steam games with 100+ reviews, 41% of sims are 85%+ positive, against 48% of all paid games.
 
-The December follow-up is on the live brief and written up in that folder README. Committed `index.html` in the folder is still the 27 Nov build. Do not regenerate it with `build_brief.py` until the live page is copied back.
+The December follow-up is on the live brief, in committed `index.html`, and in that folder README. The 27 Nov page is archived at https://sable-ravine-hc34.here.now/november-2026.html and in `november-2026.html`. Do not regenerate `index.html` with `build_brief.py`; that rebuilds the November page and drops the December sections.
 
 - **Images (13 Dec).** Six Google Play cards were PNG bytes labeled JPEG, so `nosniff` blocked them. They were re-encoded. Card art uses `object-fit:contain`. Six Roblox cards that had no store art now use place icons.
 - **Playtime sources.** SteamSpy `appdetails` is the public catalog median (`median_forever` / `average_forever` are minutes, from public profiles). HowLongToBeat is completion time. SteamDB and Steam Charts are concurrent players. One account's hours are a public Steam profile.

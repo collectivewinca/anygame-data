@@ -2,7 +2,7 @@
 
 Tests the froessell / Gemini "ugly spreadsheet sims" claim (https://x.com/froessell/status/2126319483279093926, posted 2026-11-27 9:17 AM ET) against fresh scrapes of all 10 storefronts, with a sim-category timeline.
 
-- Brief (locked, noindex, off-profile): https://sable-ravine-hc34.here.now/ — committed source `index.html` is the 27 Nov 2026 build. The live page was edited in place on 13–14 Dec 2026 and is ahead of this file (owner copy 101,190 bytes). Store art in `img/` is not committed; `build_brief.py` re-downloads it and would wipe the December sections. Sync the live HTML before the next rebuild. Open product step: [`TODO.md`](TODO.md).
+- Brief (locked, noindex, off-profile): https://sable-ravine-hc34.here.now/ — committed `index.html` is that page as of 14 Dec 2026. The 27 Nov 2026 page is [`november-2026.html`](november-2026.html) and https://sable-ravine-hc34.here.now/november-2026.html. Store art in `img/` is not committed. `build_brief.py` re-downloads art and rebuilds `index.html` from the November verdicts, which would drop the December sections. Do not run it over this file. Open product step: [`TODO.md`](TODO.md).
 - Verdicts on Steam: (a) median paid game earnings — Supported; (b) sims highest median revenue — Partly (colony/city/factory high, idle/clicker last of 206 tags); (c) 300–2,000 reviews ≈ $150k–$800k — Partly; (d) playtime forgives plain art — Not supported. SteamSpy on 14 Dec 2026: 7 of 22 shortlist games have a median of 10 hours or more, 9 are under, 6 have no sample. Sims with 100+ reviews are 85%+ positive less often (41% vs 48%). Art is still not scored as plain.
 
 ## Runs
@@ -18,7 +18,9 @@ Tests the froessell / Gemini "ugly spreadsheet sims" claim (https://x.com/froess
 | `find_sim_gaps.py` | Gap engine limited to triples with a sim tag (bge-small-en-v1.5; reuses unchanged Oct embeddings) → `sim-gaps.json` |
 | `analyze_stores.py` | Per-store sim mapping (`SIM_MAP`), sim vs other on each store's signals, timeline, breakouts → `stores.json` |
 | `verdicts.py` → `verdicts.json` | Plain-language brief text; numbers read from the JSON outputs |
-| `build_brief.py`, `brief.css` | Builds `index.html` + `robots.txt` |
+| `index.html` | Live brief as of 14 Dec 2026. Hand-updated after `build_brief.py`. Do not regenerate it. |
+| `november-2026.html` | Archive of the brief as published 27 Nov 2026. Same file as https://sable-ravine-hc34.here.now/november-2026.html |
+| `build_brief.py`, `brief.css` | Builds a November-era `index.html` + `robots.txt`. Running it overwrites the December page. |
 | `refresh/` | Run drivers and run manifests |
 | `TODO.md` | Open product step: colony, city, or factory on Steam; drop the plain-art and 10-hour gates |
 
@@ -26,7 +28,7 @@ Revenue = reviews × 20/30/60 copies per review (GameDiscoverCo 2020/2022 survey
 
 ## Follow-up on the live brief (13–14 Dec 2026)
 
-Same slug, still locked: https://sable-ravine-hc34.here.now/. No new store scrape. No paid Apify run. SteamSpy `appdetails` and the public Roblox games API are free. The December prose is on the live page and in this README. It is not in committed `index.html`.
+Same slug, still locked: https://sable-ravine-hc34.here.now/. No new store scrape. No paid Apify run. SteamSpy `appdetails` and the public Roblox games API are free. The December prose is on the live page, in committed `index.html`, and in this README. The 27 Nov page is kept as `november-2026.html` on the same site.
 
 "Add it to the playbook" in this thread means the AnyGame notes on that brief. It does not mean the Alter3go workflow at https://zen-ponder-9t87.here.now/workflow/.
 

@@ -22,7 +22,7 @@ Open product step from the 14 Dec 2026 read. The evidence is the locked brief at
 
 ## Repo
 
-- [ ] Sync committed `index.html` with the live brief before the next `build_brief.py` run. The page at https://sable-ravine-hc34.here.now/ was edited in place on 13–14 Dec 2026 (owner `index.html` 101,190 bytes). The file in this folder is still the 27 Nov 2026 build. A rebuild from `verdicts.py` would drop the playtime run, the social notes, the other-store doors, and the refreshed Roblox cards.
+- [x] Committed `index.html` matches the live brief (14 Dec 2026, 101,378 bytes), including the link to the archive. The 27 Nov page is `november-2026.html` here and at https://sable-ravine-hc34.here.now/november-2026.html. Do not run `build_brief.py` over `index.html`. It rebuilds from the November verdicts and would drop the December sections.
 
 ## Why this is the call
 
